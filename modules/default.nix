@@ -5,6 +5,7 @@
 }: {
   imports =
     [
+      ./misc
       ./nixos
       ./users
     ]

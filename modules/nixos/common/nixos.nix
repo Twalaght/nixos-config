@@ -2,7 +2,6 @@
 {
   lib,
   config,
-  systemName,
   ...
 }: let
   cfg = config.systemSettings.nixos;
@@ -16,21 +15,15 @@ in {
     };
   };
 
-  config =
-    lib.mkIf cfg.enable {
-      # Enable flakes.
-      nix.settings.experimental-features = ["nix-command" "flakes"];
-
-      # Set a variable such that the rebuild script remembers the target config.
-      environment.variables = {
-        NIXOS_SYSTEM_FLAKE_CONFIGURATION = systemName;
-      };
-
+  config = lib.mkMerge [
+    (lib.mkIf cfg.enable {
       # Manage users imperatively after initial setup.
       users.mutableUsers = true;
-    }
-    // {
+    })
+
+    (lib.mkIf (cfg.hardwareClockInLocalTime != null) {
       # Read the hardware clock in local time if required.
-      time.hardwareClockInLocalTime = lib.mkIf (cfg.hardwareClockInLocalTime != null) cfg.hardwareClockInLocalTime;
-    };
+      time.hardwareClockInLocalTime = cfg.hardwareClockInLocalTime;
+    })
+  ];
 }
