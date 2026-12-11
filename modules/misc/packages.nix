@@ -35,9 +35,5 @@ in {
       wget
       zsh
     ];
-
-    # TODO - Need to make this it's own module.
-    # Allow running pre-compiled executables.
-    programs.nix-ld.enable = true;
   };
 }
