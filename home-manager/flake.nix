@@ -36,7 +36,7 @@
 
     # Mapping of all users to their associated variant configs, and supported system types.
     users = {
-      mantissa = ["default" "desktop"];
+      mantissa = ["default" "desktop" "work"];
       glorp = ["default"];
     };
     systems = ["x86_64-linux" "aarch64-darwin"];
