@@ -12,25 +12,27 @@
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
 
-  boot.initrd.availableKernelModules = ["nvme" "xhci_pci" "ahci" "usbhid"];
-  boot.initrd.kernelModules = [];
-  boot.kernelModules = ["kvm-amd"];
-  boot.kernelPackages = pkgs.linuxPackages_latest;
-  boot.extraModulePackages = [];
+  boot = {
+    initrd.availableKernelModules = ["nvme" "xhci_pci" "ahci" "usbhid"];
+    initrd.kernelModules = [];
+    kernelModules = ["kvm-amd"];
+    kernelPackages = pkgs.linuxPackages_latest;
+    extraModulePackages = [];
+  };
 
   fileSystems."/" = {
-    device = "/dev/disk/by-uuid/d57cde65-0e15-481b-ad7e-44fc83f7cb32";
+    device = "/dev/disk/by-uuid/414ffc07-4813-41e3-86ec-259874458fb5";
     fsType = "ext4";
   };
 
   fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/071C-8B12";
+    device = "/dev/disk/by-uuid/0B73-10DA";
     fsType = "vfat";
     options = ["fmask=0077" "dmask=0077"];
   };
 
   swapDevices = [
-    {device = "/dev/disk/by-uuid/5d7b7689-87bd-4310-a718-7ab26e9f3aae";}
+    {device = "/dev/disk/by-uuid/aa652a2b-536d-428e-9fba-778c1192e040";}
   ];
 
   # Enables DHCP on each ethernet and wireless interface. In case of scripted networking

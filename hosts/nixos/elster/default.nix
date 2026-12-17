@@ -52,21 +52,19 @@
     };
   };
 
-  environment.systemPackages =
-    (with pkgs; [
-      freetube
-      kitty
-      moonlight-qt
-      librewolf
-      mpv
-      vlc
-      zsh
-    ])
-    ++ (with pkgs-unstable; [
-      kdePackages.plasma-bigscreen
-      kdePackages.kdeconnect-kde
-      libcec
-    ]);
+  environment.systemPackages = with pkgs; [
+    freetube
+    kitty
+    moonlight-qt
+    librewolf
+    mpv
+    vlc
+    zsh
+
+    kdePackages.plasma-bigscreen
+    kdePackages.kdeconnect-kde
+    libcec
+  ];
 
   # Fonts
   fonts.fontDir.enable = true;
