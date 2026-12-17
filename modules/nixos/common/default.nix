@@ -1,4 +1,18 @@
-{lib, ...}: {
+{
+  lib,
+  config,
+  ...
+}: let
+  cfg = config.systemSettings.common;
+in {
+  options.systemSettings.common = {
+    default = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Default enable value for all common NixOS options";
+    };
+  };
+
   imports = [
     ./docker.nix
     ./ld.nix
@@ -10,14 +24,14 @@
     ./sshd.nix
   ];
 
-  systemSettings = {
-    docker.enable = lib.mkDefault true;
-    dynamicLinking.enable = lib.mkDefault true;
-    locale.enable = lib.mkDefault true;
-    networking.enable = lib.mkDefault true;
-    nixos.enable = lib.mkDefault true;
-    python.enable = lib.mkDefault true;
-    security.enable = lib.mkDefault true;
-    sshd.enable = lib.mkDefault true;
+  config.systemSettings = {
+    docker.enable = lib.mkDefault cfg.default;
+    dynamicLinking.enable = lib.mkDefault cfg.default;
+    locale.enable = lib.mkDefault cfg.default;
+    networking.enable = lib.mkDefault cfg.default;
+    nixos.enable = lib.mkDefault cfg.default;
+    python.enable = lib.mkDefault cfg.default;
+    security.enable = lib.mkDefault cfg.default;
+    sshd.enable = lib.mkDefault cfg.default;
   };
 }
