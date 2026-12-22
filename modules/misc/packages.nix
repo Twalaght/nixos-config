@@ -14,8 +14,8 @@ in {
 
   config = lib.mkIf cfg.enable {
     # Common system packages.
-    environment.systemPackages = with pkgs;
-      [
+    environment.systemPackages =
+      (with pkgs; [
         # Nix ecosystem.
         alejandra
         sops
@@ -35,10 +35,10 @@ in {
         stow
         wget
         zsh
-      ]
-      ++ lib.optional (systemType != "darwin") [
+      ])
+      ++ lib.optionals (systemType != "darwin") (with pkgs; [
         # Not available on Darwin, not needed.
         busybox
-      ];
+      ]);
   };
 }
