@@ -17,10 +17,13 @@
   networking.wireless.enable = lib.mkForce false;
 
   # Common system packages.
-  environment.systemPackages = with pkgs; [
-    hugo
-    yt-dlp
-  ];
+  environment.systemPackages =
+    (with pkgs; [
+      hugo
+    ])
+    ++ (with pkgs-unstable; [
+      yt-dlp
+    ]);
 
   users.mantissa.enable = true;
 
