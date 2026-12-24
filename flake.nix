@@ -20,11 +20,15 @@
 
     alga = {
       url = "github:Tenzer/alga";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
-    furbox = {
-      url = "github:Twalaght/furbox";
+    unifi-os-server = {
+      url = "github:rcambrj/unifi-os-server";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+
+    furbox.url = "github:Twalaght/furbox";
   };
 
   outputs = {

@@ -11,5 +11,6 @@
     ./rgb.nix
     ./smb.nix
     ./steam.nix
+    ./unifi.nix
   ];
 }

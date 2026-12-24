@@ -42,18 +42,29 @@
     };
 
   cfg = config.vars;
+
+  common = {
+    common = {inherit timezone userMapping;};
+  };
+  machineSpecific = lib.genAttrs machines (name: {
+    hostname = lib.mkOption {
+      type = lib.types.str;
+      description = "System hostname";
+      default = "nixos-${name}";
+    };
+    timezone = timezone // {default = cfg.common.timezone;};
+    userMapping = userMapping // {default = cfg.common.userMapping;};
+  });
 in {
-  options.vars =
+  options.vars = lib.foldl' lib.recursiveUpdate {} [
+    common
+    machineSpecific
     {
-      common = {inherit timezone userMapping;};
-    }
-    // lib.genAttrs machines (name: {
-      hostname = lib.mkOption {
+      server.uosSystemIP = lib.mkOption {
         type = lib.types.str;
-        description = "System hostname";
-        default = "nixos-${name}";
+        description = "UnifiOS server system IP";
+        default = "127.0.0.1";
       };
-      timezone = timezone // {default = cfg.common.timezone;};
-      userMapping = userMapping // {default = cfg.common.userMapping;};
-    });
+    }
+  ];
 }

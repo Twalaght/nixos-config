@@ -4,6 +4,7 @@
   config,
   pkgs,
   systemName,
+  systemVars,
   ...
 }: {
   imports = [
@@ -17,6 +18,10 @@
 
   systemSettings = {
     grub.enable = true;
+    unifiOsServer = {
+      enable = true;
+      uosSystemIP = systemVars.uosSystemIP;
+    };
   };
 
   # Set SMB config secrets owner for all config files.
