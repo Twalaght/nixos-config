@@ -53,13 +53,14 @@
       firefox
       steam
 
-      vscode
-      signal-desktop
-      obsidian
       input-leap
-      alacritty
       jellyfin-media-player
+      kitty
+      obsidian
+      puddletag
+      signal-desktop
       vlc
+      vscode
 
       wineWowPackages.stable
       winetricks
