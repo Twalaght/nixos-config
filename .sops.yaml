@@ -2,10 +2,6 @@ keys:
 -   &primary "age1pmurvwt0aa09cc83t0ylujejjlykg9m80ztdgu8ms5tzze5vne8ssh3u6k"
 -   &homelab "age1lfet8tzk0q8xutt6rpegz6mdchuwhxgm0ewfzwl37ktgcv6rzqcqsphu6u"
 creation_rules:
--   path_regex: secrets/secrets.yaml$
-    key_groups:
-    -   age:
-        -   *primary
 -   path_regex: secrets/homelab.yaml$
     key_groups:
     -   age:

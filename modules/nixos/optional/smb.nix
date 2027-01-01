@@ -19,20 +19,26 @@ in {
             type = lib.types.str;
             description = "Local mount path";
           };
+          uid = lib.mkOption {
+            type = lib.types.int;
+            description = "User ID to map file ownership to";
+          };
+          gid = lib.mkOption {
+            type = lib.types.int;
+            description = "Group ID to map file ownership to";
+          };
           options = lib.mkOption {
             type = lib.types.listOf lib.types.str;
             default = [
               "_netdev"
-              "uid=1000"
-              "gid=1000"
               "noauto"
               "nofail"
               "x-systemd.automount"
               "x-systemd.idle-timeout=5m"
               "x-systemd.device-timeout=5s"
               "x-systemd.mount-timeout=5s"
-              "user"
-              "users"
+              # "user"   # Not needed, controls who can mount/unmount
+              # "users"  # Not needed, controls who can mount/unmount
             ];
             description = "Mounting options";
           };
@@ -61,6 +67,10 @@ in {
           options = [
             (lib.concatStringsSep ","
               (share.options
+                ++ [
+                  "uid=${toString share.uid}"
+                  "gid=${toString share.gid}"
+                ]
                 ++ [
                   "credentials=${share.credentialsPath}"
                 ]))

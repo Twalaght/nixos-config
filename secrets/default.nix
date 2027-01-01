@@ -1,17 +1,8 @@
-# Enable and set up Sops.
-{
-  config,
-  inputs,
-  systemName,
-  ...
-}: {
+# Enable Nix-Sops.
+{inputs, ...}: {
   imports = [
     inputs.sops-nix.nixosModules.sops
   ];
 
-  sops = {
-    defaultSopsFile = ./secrets.yaml;
-    defaultSopsFormat = "yaml";
-    age.sshKeyPaths = ["/home/${config.users.mantissa.username}/.ssh/nixos_sops"];
-  };
+  sops.defaultSopsFormat = "yaml";
 }
