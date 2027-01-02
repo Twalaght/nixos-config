@@ -16,15 +16,8 @@
   ];
 
   users = {
-    io = {
-      enable = true;
-      extraGroups = ["admin"];
-    };
-    mantissa = {
-      enable = true;
-      extraGroups = ["admin"];
-    };
-
+    io.enable = true;
+    mantissa.enable = true;
     glorp.enable = true;
   };
 
@@ -52,19 +45,23 @@
     };
   };
 
-  environment.systemPackages = with pkgs; [
-    freetube
-    kitty
-    moonlight-qt
-    librewolf
-    mpv
-    vlc
-    zsh
+  environment.systemPackages =
+    (with pkgs; [
+      freetube
+      kitty
+      moonlight-qt
+      librewolf
+      mpv
+      vlc
+      zsh
 
-    kdePackages.plasma-bigscreen
-    kdePackages.kdeconnect-kde
-    libcec
-  ];
+      kdePackages.plasma-bigscreen
+      kdePackages.kdeconnect-kde
+      libcec
+    ])
+    ++ (with pkgs-unstable; [
+      jellyfin-desktop
+    ]);
 
   # Fonts
   fonts.fontDir.enable = true;

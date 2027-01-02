@@ -19,6 +19,7 @@ in {
         libvdpau-va-gl
         intel-media-driver
         intel-vaapi-driver
+        intel-compute-runtime
       ];
     };
   };
